@@ -174,5 +174,24 @@ const next = expertises[(idx + 1) % expertises.length];
     </div>
   </section>
 
+  {slug === 'immobilier-lmnp-demembrement' && (
+    <section class="py-12 md:py-16 border-t border-ink/10">
+      <div class="shell grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-8">
+          <p class="eyebrow mb-3">Le Faitage, la marque immobilière du cabinet</p>
+          <h2 class="font-serif text-3xl text-ink mb-3">Les programmes disponibles, en neuf comme en ancien</h2>
+          <p class="text-ink/70 leading-relaxed">
+            Résidences gérées en LMNP, programmes neufs, Denormandie, résidence principale : le catalogue est publié sur
+            <a href="https://www.lefaitage.fr/programmes/" class="link-underline text-chene font-medium">Le Faitage</a>,
+            avec une recherche par ville, par budget et sur carte. Chaque dossier est ensuite analysé avec vous, à la lumière de votre fiscalité.
+          </p>
+        </div>
+        <div class="md:col-span-4 md:text-right">
+          <a href="https://www.lefaitage.fr/programmes/" class="btn-primary">Voir les programmes</a>
+        </div>
+      </div>
+    </section>
+  )}
+
   <CTA title={`Une question concrète sur ${item.short} ?`} body="Parlons-en directement. Premier échange offert, sans engagement." />
 </Base>

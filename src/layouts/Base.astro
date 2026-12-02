@@ -112,6 +112,13 @@ const ogLocale = lang === 'en' ? 'en_GB' : 'fr_FR';
             'Transmission de patrimoine',
           ],
           founder: { '@id': 'https://www.lechenepatrimonial.com/#founder' },
+          // Le Faitage : marque immobilière du cabinet, site distinct.
+          subOrganization: {
+            '@type': 'RealEstateAgent',
+            '@id': 'https://www.lefaitage.fr/#organisation',
+            name: 'Le Faitage',
+            url: 'https://www.lefaitage.fr/',
+          },
           sameAs: [site.linkedin, site.instagram],
         },
         {
