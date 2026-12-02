@@ -37,7 +37,6 @@ const staticPages = [
   { path: '/newsletter',       priority: 0.5, changefreq: 'monthly' },
   { path: '/magazine',         priority: 0.9, changefreq: 'weekly' },
   { path: '/actualites',       priority: 0.7, changefreq: 'weekly' },
-  { path: '/opportunites',     priority: 0.8, changefreq: 'weekly' },
   { path: '/cas-pratiques',    priority: 0.8, changefreq: 'monthly' },
   { path: '/suisse-france',    priority: 0.8, changefreq: 'monthly' },
   { path: '/contact',          priority: 0.8, changefreq: 'yearly' },
@@ -98,7 +97,6 @@ export const GET: APIRoute = async () => {
   const articles = await getCollection('articles');
   const cas = await getCollection('cas');
   const news = await getCollection('news');
-  const opportunites = await getCollection('opportunites');
   const articlesEn = await getCollection('articlesEn');
   const casEn = await getCollection('casEn');
   const today = new Date().toISOString().split('T')[0];
@@ -151,15 +149,6 @@ export const GET: APIRoute = async () => {
         lastmod: n.data.publishedAt.toISOString().split('T')[0],
         changefreq: 'monthly',
         priority: 0.6,
-        hasEn: false,
-      })),
-    ...opportunites
-      .filter((o) => !o.data.external)
-      .map((o) => ({
-        path: `/opportunites/${o.slug}`,
-        lastmod: o.data.publishedAt.toISOString().split('T')[0],
-        changefreq: 'weekly',
-        priority: 0.7,
         hasEn: false,
       })),
   ];

@@ -3,6 +3,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/en/opportunites/:path*",
+      "destination": "https://www.lefaitage.fr/programmes/",
+      "permanent": true
+    },
+    {
+      "source": "/en/opportunites",
+      "destination": "https://www.lefaitage.fr/programmes/",
+      "permanent": true
+    },
+    {
+      "source": "/opportunites/:path*",
+      "destination": "https://www.lefaitage.fr/programmes/",
+      "permanent": true
+    },
+    {
+      "source": "/opportunites",
+      "destination": "https://www.lefaitage.fr/programmes/",
+      "permanent": true
+    },
+    {
       "source": "/espace-pro",
       "destination": "https://espace.lechenepatrimonial.com/connexion",
       "permanent": false
