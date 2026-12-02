@@ -15,7 +15,7 @@ const fenetres = [
 ];
 ---
 
-<svg viewBox="0 0 40 40" class={`nfa ${classe}`} fill="none" aria-hidden="true">
+<svg viewBox="0 0 40 40" width="34" height="34" class={`nfa ${classe}`} fill="none" aria-hidden="true">
   <path class="nfa-l nfa-sol" d="M3 37 H37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" pathLength="1" />
   <path class="nfa-l nfa-murs" d="M8 37 V15.5 M32 37 V15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" pathLength="1" />
   {fenetres.map((f, i) => (
@@ -27,7 +27,7 @@ const fenetres = [
 </svg>
 
 <style>
-  .nfa { overflow: visible; }
+  .nfa { overflow: visible; width: 34px; height: 34px; flex: none; margin-bottom: 4px; }
   .nfa-l { stroke-dasharray: 1; }
   .nfa-sol { animation: nfa-sol 7s ease-in-out infinite both; }
   .nfa-murs { animation: nfa-murs 7s ease-in-out infinite both; }
