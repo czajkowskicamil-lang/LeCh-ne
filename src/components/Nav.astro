@@ -43,17 +43,16 @@ const espaceClientHref = 'https://espace.lechenepatrimonial.com/mon-espace';
   ]}
 >
   <div class="shell flex items-center justify-between h-20">
-    <!-- Les deux marques côte à côte : le cabinet, un filet doré, puis Le
-         Faitage avec sa façade qui se monte et se démonte. Le lien sort vers
+    <!-- Le cabinet d'abord, puis, un peu à l'écart et plus petit, le lien
+         vers Le Faitage avec sa façade qui se monte et se démonte. Le lien sort vers
          le site du Faitage dans un nouvel onglet. -->
     <div class="flex items-center">
       <Logo />
-      <span class="nav-faitage-filet hidden sm:block" aria-hidden="true"></span>
       <a
         href={faitageHref}
         target="_blank"
         rel="noopener"
-        class="nav-faitage nav-faitage-logo hidden sm:inline-flex"
+        class="nav-faitage nav-faitage-logo inline-flex"
         aria-label="Le Faitage, l'immobilier neuf du cabinet (nouvel onglet)"
         title="Le Faitage, l'immobilier neuf du cabinet"
       >
@@ -67,7 +66,7 @@ const espaceClientHref = 'https://espace.lechenepatrimonial.com/mon-espace';
       <!-- Bouton Espace client : visible partout, « Espace » sur petit écran. -->
       <a href={espaceClientHref} class="nav-espace" aria-label="Espace client, accès sécurisé à votre dossier">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <span>Espace<span class="hidden lg:inline"> client</span></span>
+        <span class="hidden sm:inline">Espace<span class="hidden lg:inline"> client</span></span>
       </a>
       <LanguageToggle />
       <a href={rdvHref} class="nav-cta hidden sm:inline-flex btn-primary text-sm">
@@ -181,25 +180,24 @@ const espaceClientHref = 'https://espace.lechenepatrimonial.com/mon-espace';
     align-items: center;
     line-height: 1;
     padding: 6px 10px;
-    margin: -6px 0;
+    margin: -6px 0 -6px 44px;
     border-radius: 10px;
     transition: color .3s, background-color .3s;
   }
-  .nav-faitage-logo .nf-icone { width: 34px; height: 34px; margin-bottom: 4px; }
   header .nav-faitage-logo:hover { color: #C9A55C !important; background-color: rgba(201, 165, 92, .08); }
   .nav-faitage-logo .nf-nom {
     font-family: 'Fraunces Variable', Fraunces, Georgia, serif;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    text-indent: 0.14em;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
     white-space: nowrap;
   }
-  /* Filet doré entre les deux marques. */
-  .nav-faitage-filet {
-    width: 1px;
-    height: 40px;
-    margin: 0 18px 0 22px;
-    background: linear-gradient(to bottom, transparent, rgba(201, 165, 92, .7), transparent);
+  /* Sur téléphone, Le Faitage reste visible à côté du Chêne, en plus compact
+     pour laisser la place à Avis, Espace, EN et Menu. */
+  @media (max-width: 639px) {
+    .nav-faitage-logo { padding: 4px 4px; margin-left: 12px; }
+    .nav-faitage-logo .nf-nom { font-size: 9.5px; letter-spacing: 0.1em; text-indent: 0.1em; }
+    .nav-espace { padding: 0; }
   }
   /* Au-dessus d'un hero photo, le kaki se noie dans les zones claires. On passe
      au crème du reste du header, avec l'ombre portée déjà utilisée pour le logo
